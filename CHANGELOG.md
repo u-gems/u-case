@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** This gem was originally published as `u-service` (versions 0.1.0 – 1.0.0) and renamed to `u-case` starting with `u-case 1.0.0` on 2019-09-15.
 
-## [Unreleased]
+## [5.7.2] - 2026-12-27
 
 ### Fixed
 
@@ -684,6 +684,7 @@ First release under the `u-case` name (renamed from `u-service`).
 - `Micro::Service::Result` with `Success`/`Failure` factories and helper methods for returning typed results from services.
 - Runtime dependency on `u-attributes` for service input declaration.
 
+[5.7.2]: https://github.com/u-gems/u-case/compare/v5.7.1...v5.7.2
 [5.7.1]: https://github.com/u-gems/u-case/compare/v5.7.0...v5.7.1
 [5.7.0]: https://github.com/u-gems/u-case/compare/v5.6.0...v5.7.0
 [5.6.0]: https://github.com/u-gems/u-case/compare/v5.5.0...v5.6.0
