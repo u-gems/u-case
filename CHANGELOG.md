@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** This gem was originally published as `u-service` (versions 0.1.0 – 1.0.0) and renamed to `u-case` starting with `u-case 1.0.0` on 2019-09-15.
 
+## [Unreleased]
+
+### Fixed
+
+- `config.disable_runtime_checks = true` now also skips the `call!` result check when `u-case/with_activemodel_validation` is enabled. Since 5.4.0, that check kept raising `Micro::Case::Error::UnexpectedResult` in this combination.
+
 ## [5.7.1] - 2026-05-26
 
 ### Added

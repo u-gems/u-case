@@ -26,9 +26,9 @@ module Micro
 
         result = call!
 
-        return result if result.is_a?(Result)
+        ::Micro::Case.check.expected_result!(result, "#{self.class.name}#call!")
 
-        raise Error::UnexpectedResult.new("#{self.class.name}#call!")
+        result
       end
 
       def failure_by_validation_error(object)
