@@ -6,20 +6,15 @@ SimpleCov.start do
   enable_coverage :branch
 end
 
-if ENV.fetch('ACTIVERECORD_VERSION', '7') < '4.1'
-  require 'minitest/unit'
-
-  module Minitest
-    Test = MiniTest::Unit::TestCase
-  end
-end
-
 $LOAD_PATH.unshift File.expand_path('../../lib', __FILE__)
 
 require 'u-case'
 
 Micro::Case.config do |config|
-  enable_activemodel = ENV.fetch('ACTIVERECORD_VERSION', '7') < '6.1.0'
+  enable_activemodel = ENV.fetch('ENABLE_ACTIVEMODEL_VALIDATION', 'false') == 'true'
+
+  # ActiveSupport < 7.1 references ::Logger at load time without requiring it.
+  require 'logger' if enable_activemodel
 
   config.enable_activemodel_validation = enable_activemodel
 

@@ -83,7 +83,10 @@ bundle exec rake matrix                # full local matrix for the active Ruby
 
 `bin/setup` re-installs and refreshes appraisals. `bin/matrix` reinstalls then
 runs `rake matrix`. CI runs the matrix across the full Ruby × Rails grid plus
-the `ENABLE_TRANSITIONS=true|false` axis. Tests are the success criterion for
+the `ENABLE_TRANSITIONS=true|false` axis. `rake test` runs the suite twice,
+without and with the ActiveModel validation (`test:base` and
+`test:activemodel_validation`). The second run needs an appraisal, because the
+default bundle doesn't include `activemodel`. Tests are the success criterion for
 any behavior change — write or update a test first, then make it pass
 (rule 4).
 
