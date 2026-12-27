@@ -22,27 +22,25 @@ module Micro::Case::WithActivemodelValidation
       )
     end
 
-    if ENV.fetch('ACTIVERECORD_VERSION', '7') <= '6.1.0'
-      class Multiply < Micro::Case
-        attribute :a
-        attribute :b
-        validates :a, :b, presence: true, numericality: true
+    class Multiply < Micro::Case
+      attribute :a
+      attribute :b
+      validates :a, :b, presence: true, numericality: true
 
-        def call!
-          Success(result: {number: a * b})
-        end
+      def call!
+        Success(result: {number: a * b})
+      end
+    end
+
+    def test_the_activemodel_validation_errors_failure_config
+      Micro::Case.config do |config|
+        config.set_activemodel_validation_errors_failure = :validation_error
       end
 
-      def test_the_activemodel_validation_errors_failure_config
-        Micro::Case.config do |config|
-          config.set_activemodel_validation_errors_failure = :validation_error
-        end
+      assert_failure_result(Multiply.call(a: 2, b: 'a'), type: :validation_error)
 
-        assert_failure_result(Multiply.call(a: 2, b: 'a'), type: :validation_error)
-
-        Micro::Case.config do |config|
-          config.set_activemodel_validation_errors_failure = :invalid_attributes
-        end
+      Micro::Case.config do |config|
+        config.set_activemodel_validation_errors_failure = :invalid_attributes
       end
     end
   end

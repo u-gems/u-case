@@ -1,10 +1,35 @@
 require "bundler/gem_tasks"
 require "rake/testtask"
 
-Rake::TestTask.new(:test) do |t|
-  t.libs << "test"
-  t.libs << "lib"
-  t.test_files = FileList["test/**/*_test.rb"]
+# Enabling the ActiveModel validation patches Micro::Case for the whole process,
+# so the suite runs twice: once without it and once with it.
+ACTIVEMODEL_TEST_FILES = FileList["test/micro/case/with_activemodel_validation/**/*_test.rb"]
+
+{
+  "test:base" => ["false", FileList["test/**/*_test.rb"] - ACTIVEMODEL_TEST_FILES],
+  "test:activemodel_validation" => ["true", FileList["test/**/*_test.rb"]]
+}.each do |name, (enable_activemodel, test_files)|
+  task "#{name}:env" do
+    ENV["ENABLE_ACTIVEMODEL_VALIDATION"] = enable_activemodel
+  end
+
+  Rake::TestTask.new(name => "#{name}:env") do |t|
+    t.libs << "test"
+    t.libs << "lib"
+    t.test_files = test_files
+  end
+end
+
+desc "Run the test suite without and with the ActiveModel validation"
+task test: "test:base" do
+  if Gem::Specification.find_all_by_name("activemodel").any?
+    Rake::Task["test:activemodel_validation"].invoke
+  elsif ENV["CI"]
+    abort "activemodel is not in the bundle, so its tests can't run."
+  else
+    warn "Skipping test:activemodel_validation: activemodel is not in the bundle. " \
+      "Use `bundle exec appraisal <name> rake test`."
+  end
 end
 
 require "appraisal/task"
